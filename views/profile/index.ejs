@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profil @<%= profileUser.username %></title>
+    <link href="/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-dark bg-black mb-4">
+        <div class="container d-flex justify-content-between" style="max-width: 500px;">
+            <a class="navbar-brand fw-bold" href="/posts">⬅ Kembali ke Feed</a>
+            <% if (activeUser) { %>
+                <div class="text-light">
+                    Hi, <span class="fw-bold text-info">@<%= activeUser.username %></span>
+                </div>
+            <% } else { %>
+                <a href="/login" class="btn btn-sm btn-primary">Login</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 500px;">
+        <div class="text-center mb-4 pb-4 border-bottom border-secondary">
+            <h2 class="fw-bold text-info">@<%= profileUser.username %></h2>
+            <p class="text-muted mb-2">Member sejak: <%= new Date(profileUser.created_at).toLocaleDateString('id-ID') %></p>
+            
+            <div class="d-flex justify-content-center gap-4 mb-3">
+                <div>
+                    <strong class="d-block fs-5"><%= followCounts.following %></strong>
+                    <span class="text-white" style="font-size: 0.8em;">Following</span>
+                </div>
+                <div>
+                    <strong class="d-block fs-5"><%= followCounts.followers %></strong>
+                    <span class="text-white" style="font-size: 0.8em;">Followers</span>
+                </div>
+                <div>
+                    <strong class="d-block fs-5"><%= posts.length %></strong>
+                    <span class="text-white" style="font-size: 0.8em;">Videos</span>
+                </div>
+            </div>
+
+            <% if (activeUser && activeUser.username !== profileUser.username) { %>
+                <form action="/profile/<%= profileUser.username %>/follow" method="POST" class="mt-2">
+                    <% if (isFollowing) { %>
+                        <button type="submit" class="btn btn-outline-light fw-bold px-4">Unfollow</button>
+                    <% } else { %>
+                        <button type="submit" class="btn btn-info fw-bold px-4">Follow</button>
+                    <% } %>
+                </form>
+            <% } else if (!activeUser) { %>
+                <a href="/login" class="btn btn-info fw-bold px-4 mt-2">Login to Follow</a>
+            <% } %>
+        </div>
+
+        <% if (posts.length > 0) { %>
+            <% posts.forEach(function(post) { %>
+                <div class="card bg-black text-light border-secondary mb-4 shadow">
+                    <video src="<%= post.video_url %>" controls class="card-img-top" style="max-height: 600px; width: 100%; background: #000; object-fit: contain;"></video>
+                    
+                    <div class="card-body">
+                        <p class="card-text mb-3"><%= post.caption %></p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <form action="/post/<%= post.post_id %>/like" method="POST" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" <%= !activeUser ? 'disabled' : '' %>>
+                                    ❤️ Like (<%= post.like_count || 0 %>)
+                                </button>
+                            </form>
+                            
+                            <% if (activeUser && activeUser.user_id === post.user_id) { %>
+                            <form action="/post/delete/<%= post.post_id %>" method="POST" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Hapus</button>
+                            </form>
+                            <% } %>
+                        </div>
+
+                        <div class="bg-dark p-3 rounded border border-secondary">
+                            <h6 class="text-secondary mb-3" style="font-size: 0.9em;">Komentar:</h6>
+                            
+                            <% if (post.comments && post.comments.length > 0) { %>
+                                <ul class="list-unstyled mb-3" style="font-size: 0.85em;">
+                                <% post.comments.forEach(function(comment) { %>
+                                    <li class="mb-2 border-bottom border-secondary pb-1">
+                                        <a href="/profile/<%= comment.username %>" class="text-info fw-bold text-decoration-none">@<%= comment.username %></a>: 
+                                        <span class="text-light"><%= comment.content %></span>
+                                    </li>
+                                <% }) %>
+                                </ul>
+                            <% } else { %>
+                                <p class="text-muted" style="font-size: 0.85em;">Belum ada komentar.</p>
+                            <% } %>
+
+                            <% if (activeUser) { %>
+                            <form action="/post/<%= post.post_id %>/comment" method="POST" class="d-flex mt-2">
+                                <input type="text" name="content" class="form-control form-control-sm me-2 bg-secondary text-light border-0" placeholder="Tulis komentar..." required>
+                                <button type="submit" class="btn btn-sm btn-primary">Kirim</button>
+                            </form>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="alert alert-secondary text-center">User ini belum mengupload video apapun.</div>
+        <% } %>
+    </div>
+</body>
+</html>
