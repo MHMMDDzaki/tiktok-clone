@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.claude
+dist
+.env
+public/uploads/videos/*
+!public/uploads/videos/.gitkeep
+REDESIGN_SPEC.md

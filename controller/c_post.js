@@ -6,7 +6,8 @@ const path = require('path');
 module.exports = {
     index: async (req, res) => {
         try {
-            const posts = await m_post.get_all_posts();
+            const viewerId = req.session.user ? req.session.user.user_id : null;
+            const posts = await m_post.get_all_posts(viewerId);
             
             // Loop through each post and attach its comments
             for (let post of posts) {

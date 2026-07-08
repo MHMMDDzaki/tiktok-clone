@@ -1,0 +1,39 @@
+<% var page = typeof page !== 'undefined' ? page : ''; %>
+<div class="topbar">
+  <a class="brand" href="/posts"><i class="bi bi-play-circle-fill"></i> VidSoc</a>
+</div>
+
+<nav class="rail">
+  <a class="brand" href="/posts"><i class="bi bi-play-circle-fill"></i> VidSoc</a>
+
+  <a class="nav-item <%= page === 'feed' ? 'active' : '' %>" href="/posts">
+    <i class="bi bi-collection-play"></i><span class="label">Feed</span>
+  </a>
+
+  <% if (activeUser) { %>
+    <% if (page === 'feed') { %>
+      <button class="nav-item nav-fab" data-open-upload>
+        <i class="bi bi-plus-circle"></i><span class="label">Upload</span>
+      </button>
+    <% } else { %>
+      <a class="nav-item nav-fab" href="/posts">
+        <i class="bi bi-plus-circle"></i><span class="label">Upload</span>
+      </a>
+    <% } %>
+    <a class="nav-item <%= page === 'profile' ? 'active' : '' %>" href="/profile/<%= activeUser.username %>">
+      <i class="bi bi-person-circle"></i><span class="label">Profile</span>
+    </a>
+    <div class="nav-spacer"></div>
+    <a class="nav-item" href="/logout">
+      <i class="bi bi-box-arrow-right"></i><span class="label">Logout</span>
+    </a>
+  <% } else { %>
+    <a class="nav-item" href="/login">
+      <i class="bi bi-box-arrow-in-right"></i><span class="label">Login</span>
+    </a>
+    <a class="nav-item" href="/register">
+      <i class="bi bi-person-plus"></i><span class="label">Sign Up</span>
+    </a>
+    <div class="nav-spacer"></div>
+  <% } %>
+</nav>

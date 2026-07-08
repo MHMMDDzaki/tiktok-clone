@@ -17,7 +17,8 @@ module.exports = {
             }
 
             // 2. Get only this user's posts
-            const posts = await m_post.get_posts_by_username(targetUsername);
+            const viewerId = req.session.user ? req.session.user.user_id : null;
+            const posts = await m_post.get_posts_by_username(targetUsername, viewerId);
             
             // 3. Attach comments to their posts just like on the main feed
             for (let post of posts) {

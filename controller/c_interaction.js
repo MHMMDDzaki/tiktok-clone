@@ -3,31 +3,46 @@ const m_comment = require('../model/m_comment');
 const m_follow = require('../model/m_follow'); // NEW
 const m_user = require('../model/m_user');
 
+// True when the request came from fetch() (Accept: application/json), not a plain form post
+const wantsJSON = (req) => (req.headers.accept || '').includes('application/json');
+
 module.exports = {
     toggle_like: async (req, res) => {
         let user_id = req.session.user.user_id;
         let post_id = req.params.id;
 
         try {
-            await m_like.toggle_like(user_id, post_id);
+            const status = await m_like.toggle_like(user_id, post_id);
+            if (wantsJSON(req)) {
+                const like_count = await m_like.count_by_post(post_id);
+                return res.json({ liked: status === 'liked', like_count });
+            }
             res.redirect('/posts');
         } catch (error) {
             console.log(error);
-            res.send("Gagal memproses like.");
+            res.status(500).send("Gagal memproses like.");
         }
     },
 
     add_comment: async (req, res) => {
         let user_id = req.session.user.user_id;
         let post_id = req.params.id;
-        let content = req.body.content;
+        let content = (req.body && req.body.content) || req.query.content;
 
         try {
-            await m_comment.insert_comment(post_id, user_id, content);
+            const result = await m_comment.insert_comment(post_id, user_id, content);
+            if (wantsJSON(req)) {
+                return res.json({
+                    comment_id: result.insertId,
+                    username: req.session.user.username,
+                    content,
+                    created_at: new Date()
+                });
+            }
             res.redirect('/posts');
         } catch (error) {
             console.log(error);
-            res.send("Gagal menambah komentar.");
+            res.status(500).send("Gagal menambah komentar.");
         }
     },
 
@@ -46,8 +61,12 @@ module.exports = {
             }
 
             // Toggle follow status in database
-            await m_follow.toggle_follow(follower_id, targetUser.user_id);
-            
+            const status = await m_follow.toggle_follow(follower_id, targetUser.user_id);
+
+            if (wantsJSON(req)) {
+                const counts = await m_follow.get_follow_counts(targetUser.user_id);
+                return res.json({ following: status === 'followed', followers: counts.followers });
+            }
             // Redirect back to their profile
             res.redirect('/profile/' + targetUsername);
         } catch (error) {

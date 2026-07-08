@@ -1,3 +1,7 @@
 /node_modules
 /dist
 /.env
+
+# Keep the uploads folder in the repo, but not the uploaded video blobs
+/public/uploads/videos/*
+!/public/uploads/videos/.gitkeep

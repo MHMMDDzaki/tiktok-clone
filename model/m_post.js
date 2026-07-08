@@ -2,34 +2,36 @@ const mysql = require('mysql2');
 const db    = require('../config/database');
 
 module.exports = {
-    get_all_posts: function() {
-        // Updated to include the total like count for each post
+    // viewerId: logged-in user's id (or null) so each post carries a `liked` flag
+    get_all_posts: function(viewerId) {
         let sql = `
             SELECT p.*, u.username,
-            (SELECT COUNT(*) FROM likes WHERE post_id = p.post_id) AS like_count 
-            FROM posts p 
+            (SELECT COUNT(*) FROM likes WHERE post_id = p.post_id) AS like_count,
+            EXISTS(SELECT 1 FROM likes WHERE post_id = p.post_id AND user_id = ?) AS liked
+            FROM posts p
             JOIN users u ON p.user_id = u.user_id
             ORDER BY p.created_at DESC
         `;
         return new Promise((resolve, reject) => {
-            db.query(sql, (errorSql, hasil) => {
+            db.query(sql, [viewerId || 0], (errorSql, hasil) => {
                 if (errorSql) reject(errorSql);
                 else resolve(hasil);
             });
         });
     },
 
-    get_posts_by_username: function(username) {
+    get_posts_by_username: function(username, viewerId) {
         let sql = `
             SELECT p.*, u.username,
-            (SELECT COUNT(*) FROM likes WHERE post_id = p.post_id) AS like_count 
-            FROM posts p 
+            (SELECT COUNT(*) FROM likes WHERE post_id = p.post_id) AS like_count,
+            EXISTS(SELECT 1 FROM likes WHERE post_id = p.post_id AND user_id = ?) AS liked
+            FROM posts p
             JOIN users u ON p.user_id = u.user_id
             WHERE u.username = ?
             ORDER BY p.created_at DESC
         `;
         return new Promise((resolve, reject) => {
-            db.query(sql, [username], (errorSql, hasil) => {
+            db.query(sql, [viewerId || 0, username], (errorSql, hasil) => {
                 if (errorSql) reject(errorSql);
                 else resolve(hasil);
             });

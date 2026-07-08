@@ -25,5 +25,14 @@ module.exports = {
                 }
             });
         });
+    },
+
+    count_by_post: function(post_id) {
+        let sql = mysql.format('SELECT COUNT(*) AS n FROM likes WHERE post_id = ?', [post_id]);
+        return new Promise((resolve, reject) => {
+            db.query(sql, (err, result) => {
+                if (err) reject(err); else resolve(result[0].n);
+            });
+        });
     }
 }

@@ -1,0 +1,59 @@
+<article class="vs-card">
+  <video src="<%= post.video_url %>" class="feed-video" controls muted loop playsinline
+         aria-label="Video by @<%= post.username %><%= post.caption ? ': ' + post.caption : '' %>"></video>
+  <div class="vs-card-body">
+    <div class="meta">
+      <span class="avatar"><%= post.username.charAt(0).toUpperCase() %></span>
+      <a class="handle" href="/profile/<%= post.username %>">@<%= post.username %></a>
+      <span class="ts mono" data-ts="<%= new Date(post.created_at).toISOString() %>"></span>
+    </div>
+
+    <% if (post.caption) { %><p class="caption"><%= post.caption %></p><% } %>
+
+    <div class="scrubber"></div>
+
+    <div class="actions">
+      <% if (activeUser) { %>
+        <form class="like-form m-0" action="/post/<%= post.post_id %>/like" method="POST">
+          <button type="submit" class="like <%= post.liked ? 'is-liked' : '' %>" aria-label="Like">
+            <i class="bi bi-heart-fill"></i><span class="count"><%= post.like_count || 0 %></span>
+          </button>
+        </form>
+      <% } else { %>
+        <a class="like" href="/login" aria-label="Log in to like">
+          <i class="bi bi-heart-fill"></i><span class="count"><%= post.like_count || 0 %></span>
+        </a>
+      <% } %>
+
+      <% if (activeUser && activeUser.user_id === post.user_id) { %>
+        <form action="/post/delete/<%= post.post_id %>" method="POST" class="m-0"
+              onsubmit="return confirm('Delete this video?');">
+          <button type="submit" class="btn-del" aria-label="Delete post"><i class="bi bi-trash3"></i> Delete</button>
+        </form>
+      <% } %>
+    </div>
+
+    <div class="comments">
+      <div class="eyebrow mb-2">Comments</div>
+      <div class="comment-list">
+        <% (post.comments || []).forEach(function(c) { %>
+          <div class="comment">
+            <a class="handle" href="/profile/<%= c.username %>">@<%= c.username %></a><span><%= c.content %></span>
+          </div>
+        <% }) %>
+      </div>
+      <% if (!post.comments || post.comments.length === 0) { %>
+        <p class="no-comments dim mb-0" style="font-size:0.82rem;">No comments yet.</p>
+      <% } %>
+
+      <% if (activeUser) { %>
+        <form class="comment-form" action="/post/<%= post.post_id %>/comment" method="POST">
+          <input class="input" type="text" name="content" placeholder="Add a comment…" maxlength="300" required>
+          <button type="submit" class="btn-grad send" aria-label="Send comment"><i class="bi bi-send-fill" style="font-size:0.8rem;"></i></button>
+        </form>
+      <% } else { %>
+        <p class="dim mb-0 mt-2" style="font-size:0.82rem;"><a href="/login">Log in</a> to like or comment.</p>
+      <% } %>
+    </div>
+  </div>
+</article>

@@ -1,36 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Login</title>
-    <link href="/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet" />
-</head>
-<body class="bg-dark text-light d-flex align-items-center justify-content-center" style="height: 100vh;">
-    <div class="card bg-secondary text-light shadow p-4" style="width: 100%; max-width: 400px;">
-        <h3 class="text-center mb-4 fw-bold">Login</h3>
-        
-        <% if (error) { %>
-            <div class="alert alert-danger py-2 text-center"><%= error %></div>
-        <% } %>
+<head><%- include('../partials/head', { title: 'VidSoc — Log in' }) %></head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <a class="brand d-block text-center mb-4" style="font-size:1.5rem;" href="/">
+      <i class="bi bi-play-circle-fill" style="color:var(--accent);-webkit-text-fill-color:var(--accent);"></i> VidSoc
+    </a>
 
-        <form action="/auth/proses-login" method="POST">
-            <div class="mb-3">
-                <label class="form-label">Username</label>
-                <input type="text" name="username" class="form-control" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-control" required>
-            </div>
-            <button type="submit" class="btn btn-primary w-100 fw-bold mb-3">Login</button>
-        </form>
-        
-        <div class="text-center">
-            <small>Belum punya akun? <a href="/register" class="text-info">Daftar di sini</a></small>
-            <br>
-            <small><a href="/" class="text-light">Kembali ke Beranda</a></small>
-        </div>
-    </div>
+    <% if (error) { %><div class="toast-msg err mb-3 text-center" style="animation:none;"><%= error %></div><% } %>
+
+    <form action="/auth/proses-login" method="POST">
+      <div class="field">
+        <label for="u">Username</label>
+        <input class="input" id="u" type="text" name="username" required>
+      </div>
+      <div class="field">
+        <label for="p">Password</label>
+        <input class="input" id="p" type="password" name="password" required>
+      </div>
+      <button type="submit" class="btn-grad btn-block mt-2">Log in</button>
+    </form>
+
+    <p class="dim text-center mt-3 mb-0" style="font-size:0.85rem;">
+      No account? <a href="/register">Sign up</a>
+    </p>
+  </div>
+</div>
 </body>
 </html>
