@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const c = await postJSON(form.action + '?content=' + encodeURIComponent(text));
         const div = document.createElement('div');
         div.className = 'comment';
-        div.innerHTML = '<a class="handle" href="/profile/' + encodeURIComponent(c.username) + '">@' +
+        div.innerHTML = '<a class="handle" href="' + (window.BASE || '') + '/profile/' + encodeURIComponent(c.username) + '">@' +
           c.username + '</a><span>' + escapeHtml(c.content) + '</span>';
         list.appendChild(div);
         input.value = '';

@@ -28,6 +28,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-changeme}
       DB_NAME: ${DB_NAME:-simple_social}
       SESSION_SECRET: ${SESSION_SECRET:-changeme}
+      BASE_PATH: ${BASE_PATH:-}
     ports:
       - "3000:3000"
     volumes:

@@ -6,6 +6,8 @@ const m_user = require('../model/m_user');
 // True when the request came from fetch() (Accept: application/json), not a plain form post
 const wantsJSON = (req) => (req.headers.accept || '').includes('application/json');
 
+const BASE = process.env.BASE_PATH || '';
+
 module.exports = {
     toggle_like: async (req, res) => {
         let user_id = req.session.user.user_id;
@@ -17,7 +19,7 @@ module.exports = {
                 const like_count = await m_like.count_by_post(post_id);
                 return res.json({ liked: status === 'liked', like_count });
             }
-            res.redirect('/posts');
+            res.redirect(BASE + '/posts');
         } catch (error) {
             console.log(error);
             res.status(500).send("Gagal memproses like.");
@@ -39,7 +41,7 @@ module.exports = {
                     created_at: new Date()
                 });
             }
-            res.redirect('/posts');
+            res.redirect(BASE + '/posts');
         } catch (error) {
             console.log(error);
             res.status(500).send("Gagal menambah komentar.");
@@ -68,7 +70,7 @@ module.exports = {
                 return res.json({ following: status === 'followed', followers: counts.followers });
             }
             // Redirect back to their profile
-            res.redirect('/profile/' + targetUsername);
+            res.redirect(BASE + '/profile/' + targetUsername);
         } catch (error) {
             console.log(error);
             res.send("Gagal memproses follow.");

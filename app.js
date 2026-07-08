@@ -21,6 +21,7 @@ app.use(session({
 // Global Middleware to make session data accessible in EJS views
 app.use((req, res, next) => {
     res.locals.activeUser = req.session.user || null;
+    res.locals.base = process.env.BASE_PATH || ''; // '' = served at root; '/tiktok-clone' behind nginx
     next();
 });
 

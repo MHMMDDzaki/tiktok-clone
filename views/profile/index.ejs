@@ -18,7 +18,7 @@
       </div>
 
       <% if (activeUser && activeUser.username !== profileUser.username) { %>
-        <form class="follow-form d-inline-block" action="/profile/<%= profileUser.username %>/follow" method="POST">
+        <form class="follow-form d-inline-block" action="<%= base %>/profile/<%= profileUser.username %>/follow" method="POST">
           <% if (isFollowing) { %>
             <button type="submit" class="btn-ghost"><i class="bi bi-person-check"></i> Following</button>
           <% } else { %>
@@ -26,7 +26,7 @@
           <% } %>
         </form>
       <% } else if (!activeUser) { %>
-        <a href="/login" class="btn-grad"><i class="bi bi-box-arrow-in-right me-1"></i>Log in to follow</a>
+        <a href="<%= base %>/login" class="btn-grad"><i class="bi bi-box-arrow-in-right me-1"></i>Log in to follow</a>
       <% } %>
     </section>
 

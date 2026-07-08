@@ -3,6 +3,8 @@ const m_comment = require('../model/m_comment');
 const fs = require('fs');
 const path = require('path');
 
+const BASE = process.env.BASE_PATH || '';
+
 module.exports = {
     index: async (req, res) => {
         try {
@@ -31,7 +33,7 @@ module.exports = {
 
         try {
             await m_post.insert_post(user_id, video_url, caption);
-            res.redirect('/posts'); 
+            res.redirect(BASE + '/posts'); 
         } catch (error) {
             console.log(error);
             res.send("Gagal membuat postingan video.");
@@ -56,7 +58,7 @@ module.exports = {
                     fs.unlinkSync(filePath); 
                 }
             }
-            res.redirect('/posts'); 
+            res.redirect(BASE + '/posts'); 
         } catch (error) {
             console.log(error);
             res.send("Gagal menghapus postingan.");

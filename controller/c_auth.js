@@ -2,11 +2,13 @@ const m_user = require('../model/m_user');
 const bcrypt = require('bcrypt');
 const crypto = require('crypto'); // Built-in Node module to generate UUIDs
 
+const BASE = process.env.BASE_PATH || '';
+
 module.exports = {
     // --- LOGIN ---
     form_login: (req, res) => {
         // If already logged in, send them to the feed
-        if (req.session.user) return res.redirect('/posts');
+        if (req.session.user) return res.redirect(BASE + '/posts');
         res.render('auth/login', { error: null });
     },
     
@@ -25,7 +27,7 @@ module.exports = {
                         user_id: user.user_id,
                         username: user.username
                     };
-                    return res.redirect('/posts');
+                    return res.redirect(BASE + '/posts');
                 }
             }
             
@@ -39,7 +41,7 @@ module.exports = {
 
     // --- REGISTER ---
     form_register: (req, res) => {
-        if (req.session.user) return res.redirect('/posts');
+        if (req.session.user) return res.redirect(BASE + '/posts');
         res.render('auth/register', { error: null });
     },
 
@@ -62,7 +64,7 @@ module.exports = {
             await m_user.insert_user(user_id, username, email, password_hash);
             
             // Redirect to login after successful registration
-            res.redirect('/login');
+            res.redirect(BASE + '/login');
         } catch (error) {
             console.log(error);
             res.send('Terjadi kesalahan saat mendaftar.');
@@ -73,7 +75,7 @@ module.exports = {
     logout: (req, res) => {
         req.session.destroy((err) => {
             if (err) console.log(err);
-            res.redirect('/login');
+            res.redirect(BASE + '/login');
         });
     },
 
@@ -81,7 +83,7 @@ module.exports = {
     cek_login: (req, res, next) => {
         // Protect routes! If no user session, kick them back to login
         if (!req.session.user) {
-            return res.redirect('/login');
+            return res.redirect(BASE + '/login');
         }
         next(); 
     }

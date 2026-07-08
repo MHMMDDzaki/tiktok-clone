@@ -4,13 +4,13 @@
 <body>
 <div class="auth-wrap">
   <div class="auth-card">
-    <a class="brand d-block text-center mb-4" style="font-size:1.5rem;" href="/">
+    <a class="brand d-block text-center mb-4" style="font-size:1.5rem;" href="<%= base %>/">
       <i class="bi bi-play-circle-fill" style="color:var(--accent);-webkit-text-fill-color:var(--accent);"></i> VidSoc
     </a>
 
     <% if (error) { %><div class="toast-msg err mb-3 text-center" style="animation:none;"><%= error %></div><% } %>
 
-    <form action="/auth/proses-login" method="POST">
+    <form action="<%= base %>/auth/proses-login" method="POST">
       <div class="field">
         <label for="u">Username</label>
         <input class="input" id="u" type="text" name="username" required>
@@ -23,7 +23,7 @@
     </form>
 
     <p class="dim text-center mt-3 mb-0" style="font-size:0.85rem;">
-      No account? <a href="/register">Sign up</a>
+      No account? <a href="<%= base %>/register">Sign up</a>
     </p>
   </div>
 </div>
