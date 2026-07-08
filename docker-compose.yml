@@ -27,6 +27,7 @@ services:
       DB_USER: root
       DB_PASSWORD: ${DB_PASSWORD:-changeme}
       DB_NAME: ${DB_NAME:-simple_social}
+      SESSION_SECRET: ${SESSION_SECRET:-changeme}
     ports:
       - "3000:3000"
     volumes:

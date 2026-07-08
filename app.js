@@ -12,7 +12,7 @@ const c_profile = require('./controller/c_profile');
 const upload    = require('./middleware/upload');
 
 app.use(session({
-    secret: 'my_super_secret_key', // In a real app, put this in a .env file!
+    secret: process.env.SESSION_SECRET || 'my_super_secret_key', // set SESSION_SECRET in prod
     resave: false,
     saveUninitialized: false,
     cookie: { maxAge: 1000 * 60 * 60 * 24 } // Session valid for 24 hours
@@ -53,6 +53,12 @@ app.post('/post/:id/like', c_auth.cek_login, c_interaction.toggle_like);
 app.post('/post/:id/comment', c_auth.cek_login, c_interaction.add_comment);
 
 app.post('/profile/:username/follow', c_auth.cek_login, c_interaction.toggle_follow);
+
+// Catch multer errors (oversized file, non-video) with a readable message instead of a raw 500
+app.use((err, req, res, next) => {
+    console.log(err);
+    res.status(400).send(err.message || 'Upload error');
+});
 
 // Start Server
 app.listen(port, () => {
