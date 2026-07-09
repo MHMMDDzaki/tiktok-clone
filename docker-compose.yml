@@ -30,7 +30,7 @@ services:
       SESSION_SECRET: ${SESSION_SECRET:-changeme}
       BASE_PATH: ${BASE_PATH:-}
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - uploads:/app/public/uploads/videos    # persist uploaded videos across rebuilds
 
